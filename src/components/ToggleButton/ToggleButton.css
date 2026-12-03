@@ -1,0 +1,25 @@
+.ToggleButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 15px;
+  font-family: var(--font-btn);
+  font-size: 16px;
+  text-transform: uppercase;
+  color: var(--text-main);
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ToggleButton:hover:not(.active) {
+  background-color: rgba(246, 163, 6, 0.2);
+}
+
+.ToggleButton.active {
+  background-color: var(--border-color);
+  color: var(--bg-main);
+  cursor: default;
+}
