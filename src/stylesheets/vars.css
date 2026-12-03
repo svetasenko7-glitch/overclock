@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Handjet:wght@400;700&family=Roboto:wght@400;700&family=Roboto+Condensed:wght@400;700&family=Sofia+Sans+Extra+Condensed:wght@400;700&display=swap');
+
+:root {
+  --bg-main: #080808;
+  --bg-panel: #111111;
+  --border-color: #F6A306;
+  --text-main: #FFFFFF;
+  --text-muted: #D9D8D9;
+
+  --key-bg: #D9D8D9;
+  --key-border: #C8C8C8;
+
+  --font-logo: 'Handjet', monospace;
+  --font-heading: 'Handjet', monospace;
+  --font-btn: 'Sofia Sans Extra Condensed', sans-serif;
+  --font-label: 'Roboto', sans-serif;
+  --font-keys: 'Roboto Condensed', sans-serif;
+}
