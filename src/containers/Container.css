@@ -1,0 +1,215 @@
+.SynthApp {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    background-color: var(--bg-main);
+    box-sizing: border-box;
+    font-family: var(--font-label);
+    color: var(--text-main);
+}
+
+.Module {
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.Module h2 {
+    margin: 0 0 15px 0;
+    color: var(--border-color);
+    font-family: var(--font-heading);
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+.Header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 10px 20px;
+    height: 80px;
+}
+
+.Logo {
+    font-family: var(--font-logo);
+    font-size: 48px;
+    color: var(--border-color);
+    line-height: 1;
+}
+
+.VolumeControl {
+    flex-grow: 1;
+    max-width: 400px;
+    margin: 0 30px;
+}
+
+.VolumeControl .label {
+    font-size: 14px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.VolumeControl .bar {
+    height: 24px;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.VolumeControl .fill {
+    height: 100%;
+    background-color: var(--border-color);
+}
+
+.Transport {
+    display: flex;
+    gap: 15px;
+    align-items: stretch;
+}
+
+.MiniButtons {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+
+.Row1 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.Row2,
+.Row3,
+.Row4 {
+    display: flex;
+}
+
+.ModuleContent {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.Controls {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.EnvelopeContent {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.Graph {
+    flex-grow: 1;
+    height: 80px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    background: rgba(246, 163, 6, 0.05);
+}
+
+.SurfaceGroup {
+    display: flex;
+    gap: 15px;
+    width: 32%;
+}
+
+
+.SequencerContent {
+    flex-direction: row;
+    align-items: center;
+}
+
+.Steps {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.Track {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.Track .label {
+    width: 60px;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-muted);
+}
+
+.Step {
+    width: 40px;
+    height: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+.Step.active {
+    background-color: var(--border-color);
+}
+
+.BPMBlock {
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px;
+    margin-left: 20px;
+}
+
+
+.KeyboardModule {
+    height: 120px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.Keyboard {
+    display: flex;
+    height: 100%;
+    width: 100%;
+}
+
+.Key.white {
+    flex: 1;
+    background: var(--key-bg);
+    border-right: 1px solid var(--key-border);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 10px;
+    font-family: var(--font-keys);
+    color: #333;
+    font-weight: bold;
+}
+.volume-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 24px;
+    background: transparent;
+    cursor: pointer;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    padding: 0;
+    outline: none;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 20px;
+    width: 10px;
+    background: var(--border-color);
+    border-radius: 2px;
+}
