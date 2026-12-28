@@ -1,0 +1,23 @@
+:root {
+  --bg: #080808;
+  --accent: #f6a306;
+  --text: #ffffff;
+  --muted: #d9d8d9;
+
+  --graph-bg: #151611;
+
+  --key-bg: #d9d8d9;
+  --key-line: #c8c8c8;
+  --key-black: #080808;
+  --key-black-line: #787878;
+
+  --key-gap: 0.6rem;
+
+  --font-display: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif;
+  --font-ui: 'Roboto', Arial, sans-serif;
+  --font-key: 'Roboto Condensed', 'Arial Narrow', sans-serif;
+
+  --line: 0.1rem;
+
+  --radius-module: 1.6rem;
+}

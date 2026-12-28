@@ -1,0 +1,36 @@
+.Surface {
+  position: relative;
+  border-radius: 1.2rem;
+  box-shadow: inset 0 0 0 var(--line) var(--accent);
+  cursor: crosshair;
+  touch-action: none;
+  overflow: hidden;
+}
+
+.Surface-line-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--line);
+  background: var(--accent);
+  transform: translateX(-50%);
+}
+
+.Surface-line-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--line);
+  background: var(--accent);
+  transform: translateY(-50%);
+}
+
+.Surface-thumb {
+  position: absolute;
+  width: 1.9rem;
+  height: 1.9rem;
+  margin: -0.95rem 0 0 -0.95rem;
+  border-radius: 50%;
+  background: var(--accent);
+  pointer-events: none;
+}

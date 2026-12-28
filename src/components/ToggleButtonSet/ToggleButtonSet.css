@@ -1,0 +1,9 @@
+.ToggleButtonSet {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.ToggleButtonSet .ToggleButton {
+  height: 2.731rem;
+}

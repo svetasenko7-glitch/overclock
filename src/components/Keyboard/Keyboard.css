@@ -1,0 +1,114 @@
+.Keyboard {
+  position: relative;
+  display: flex;
+  gap: var(--key-gap);
+  width: 137.6rem;
+  margin-top: 0.943rem;
+  align-self: flex-start;
+}
+
+.Key {
+  box-sizing: border-box;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.06s ease;
+}
+
+.Key--white {
+  position: relative;
+  flex: 1 1 0;
+  height: 10.746rem;
+  background: var(--key-bg);
+  border: var(--line) solid var(--key-line);
+  border-radius: 0.3rem;
+  color: var(--bg);
+}
+
+.Key--black {
+  position: absolute;
+  top: 0;
+  width: 3.2rem;
+  height: 5.74rem;
+  background: var(--key-black);
+  border: var(--line) solid var(--key-black-line);
+  border-radius: 0.4rem;
+  z-index: 2;
+
+  box-shadow: 0 0 0 0.2rem var(--bg);
+}
+
+.Key--white:hover {
+  background: #efeeef;
+}
+
+.Key--black:hover {
+  border-color: var(--accent);
+}
+
+.Key--white.active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.Key--black.active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.Key-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.66rem;
+  text-align: center;
+  font-family: var(--font-key);
+  font-size: 2.4rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--bg);
+  pointer-events: none;
+}
+
+.Keyboard--mobile {
+  display: none;
+}
+
+@media (max-width: 900px), (max-height: 520px) {
+  .Keyboard--desktop {
+    display: none;
+  }
+
+  .Keyboard--mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    width: 100%;
+    margin-top: 1.2rem;
+    align-self: stretch;
+    --key-gap: 0.3rem;
+  }
+
+  .Keyboard--mobile .Keyboard-row {
+    position: relative;
+    display: grid;
+    column-gap: var(--key-gap);
+  }
+
+  .Keyboard--mobile .Key--white {
+    height: 9rem;
+    border-radius: 0.4rem;
+  }
+
+  .Keyboard--mobile .Key--black {
+    width: 2.4rem;
+    height: 5rem;
+    border-radius: 0.4rem;
+  }
+
+  .Keyboard--mobile .Key-label {
+    bottom: 0.5rem;
+    font-size: 1.8rem;
+  }
+}

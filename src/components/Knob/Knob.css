@@ -1,0 +1,53 @@
+.Knob {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 7.6rem;
+  user-select: none;
+}
+
+.Knob-dial {
+  position: relative;
+  width: 7.6rem;
+  height: 7.6rem;
+  border: var(--line) solid var(--accent);
+  border-radius: 50%;
+  cursor: ns-resize;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.12s ease;
+}
+
+.Knob-dial:hover {
+  background-color: rgba(246, 163, 6, 0.07);
+}
+
+.Knob-dial:focus-visible {
+  outline: var(--line) solid var(--text);
+  outline-offset: 0.4rem;
+}
+
+.Knob-needle {
+  position: absolute;
+  top: 0.13rem;
+  left: 50%;
+  margin-left: -0.2rem;
+  width: 0.4rem;
+  height: 2.01rem;
+  border-radius: 0.2rem;
+  background: var(--accent);
+  transform-origin: 50% 3.67rem;
+  will-change: transform;
+}
+
+.Knob-label {
+  margin-top: 0.74rem;
+  font-family: var(--font-ui);
+  font-size: 1.65rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  text-transform: uppercase;
+  white-space: nowrap;
+}

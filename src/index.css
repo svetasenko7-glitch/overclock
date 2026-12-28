@@ -1,0 +1,61 @@
+@import 'stylesheets/fonts.css';
+@import 'stylesheets/vars.css';
+@import 'stylesheets/reset.css';
+
+@import 'components/Button/Button.css';
+@import 'components/ToggleButton/ToggleButton.css';
+@import 'components/ToggleButtonSet/ToggleButtonSet.css';
+@import 'components/Slider/Slider.css';
+@import 'components/Knob/Knob.css';
+@import 'components/Surface/Surface.css';
+@import 'components/EnvelopeGraph/EnvelopeGraph.css';
+@import 'components/Keyboard/Keyboard.css';
+@import 'components/LoadMeter/LoadMeter.css';
+@import 'containers/Container.css';
+
+html {
+  font-size: min(calc(100vw / 144), calc(100vh / 90));
+  height: 100%;
+}
+
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@media (max-width: 900px), (max-height: 520px) {
+  html {
+    font-size: 10px;
+    height: auto;
+    min-height: 100%;
+  }
+
+  body {
+    height: auto;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  #root {
+    display: block;
+    height: auto;
+    min-height: 100vh;
+  }
+}

@@ -1,0 +1,686 @@
+.stage {
+  display: flex;
+  flex-direction: column;
+  width: 144rem;
+  height: 90rem;
+  padding: 2.8rem 2.8rem 0;
+  background-color: var(--bg);
+  font-family: var(--font-ui);
+  color: var(--text);
+}
+
+.Header,
+.Module {
+  border-radius: var(--radius-module);
+  box-shadow: inset 0 0 0 var(--line) var(--accent);
+}
+
+.Module {
+  display: flex;
+  flex-direction: column;
+}
+
+.stage--hot .Header,
+.stage--hot .Module {
+  box-shadow:
+    inset 0 0 0 var(--line) #ff4d00,
+    0 0 1.2rem rgba(255, 77, 0, 0.35);
+}
+
+.Module--selected {
+  background-color: rgba(246, 163, 6, 0.06);
+}
+
+.Module-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 3.6rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.Header {
+  display: flex;
+  align-items: flex-start;
+  height: 10.6rem;
+}
+
+.Header-logo {
+  width: 33.107rem;
+  height: 6.551rem;
+  margin: 2.019rem 0 0 2.195rem;
+  background-image: url('../assets/logo.svg');
+  background-repeat: no-repeat;
+  background-position: left top;
+  background-size: contain;
+}
+
+.Header-divider {
+  width: var(--line);
+  height: 7.9rem;
+  margin-top: 1.4rem;
+  background-color: var(--accent);
+}
+
+.Header-divider--1 {
+  margin-left: 10.348rem;
+}
+
+.Header-divider--2 {
+  margin-left: 2.35rem;
+}
+
+.Volume {
+  width: 41.9rem;
+  margin: 1.648rem 0 0 2.35rem;
+}
+
+.Button--play {
+  width: 31.2rem;
+  height: 6.05rem;
+  margin: 2.478rem 0 0 2.35rem;
+}
+
+.Switches {
+  display: flex;
+  flex-direction: column;
+  gap: 0.59rem;
+  width: 7.9rem;
+  margin: 2.478rem 0 0 1.6rem;
+}
+
+.Switches .Button {
+  height: 2.73rem;
+}
+
+.Modules {
+  display: flex;
+  width: 137.9rem;
+  margin-top: 1.3rem;
+}
+
+.Module--core {
+  width: 44.7rem;
+  height: 18.7rem;
+  padding: 1.412rem 2.65rem 0 1.933rem;
+}
+
+.Module--pulse {
+  width: 45.6rem;
+  height: 18.7rem;
+  margin-left: 1.4rem;
+  padding: 1.412rem 3rem 0 1.963rem;
+}
+
+.Module--flux {
+  width: 44.9rem;
+  height: 18.7rem;
+  margin-left: 1.3rem;
+  padding: 1.412rem 2.8rem 0 1.963rem;
+}
+
+.Module-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.Module-head .ToggleButtonSet {
+  margin-top: 0.538rem;
+}
+
+.Core-body {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 1.888rem;
+}
+
+.Core-body .Knob {
+  margin-left: 4.767rem;
+}
+
+.Panic {
+  width: 16.8rem;
+  height: 6rem;
+  margin: 1.5rem 0 0 7.2rem;
+}
+
+.Pulse-knobs {
+  display: flex;
+  justify-content: space-between;
+  width: 34.1rem;
+  margin: 1.888rem 0 0 3.937rem;
+}
+
+.Flux-knobs {
+  display: flex;
+  justify-content: space-between;
+  width: 35.3rem;
+  margin: 2.088rem 0 0 3.337rem;
+}
+
+.Module--envelope {
+  flex-direction: row;
+  align-items: flex-start;
+  width: 137.9rem;
+  height: 19.2rem;
+  margin-top: 1.4rem;
+  padding: 1.312rem 2.5rem 0 1.963rem;
+}
+
+.Envelope-left {
+  width: 38.137rem;
+}
+
+.Envelope-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.Envelope-head .ToggleButtonSet {
+  gap: 0.6rem;
+}
+
+.Envelope-head .ToggleButtonSet .ToggleButton {
+  height: 2.2rem;
+  padding: 0 0.6rem;
+  font-size: 1.8rem;
+  letter-spacing: 0.03em;
+}
+
+.Envelope-key {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.Envelope-keySelect {
+  height: 2.2rem;
+  padding: 0 0.3rem;
+  border: var(--line) solid var(--accent);
+  border-radius: 0.6rem;
+  background-color: transparent;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  text-transform: uppercase;
+  cursor: pointer;
+  outline: none;
+}
+
+.Envelope-keySelect option {
+  background-color: var(--bg);
+  color: var(--muted);
+}
+
+.Envelope-keySelect:focus-visible {
+  outline: var(--line) solid var(--text);
+  outline-offset: 0.25rem;
+}
+
+.Envelope-knobs {
+  display: flex;
+  justify-content: space-between;
+  width: 35.3rem;
+  margin: 1.888rem 0 0 2.837rem;
+}
+
+.Graph {
+  width: 45.6rem;
+  height: 14.4rem;
+  margin: 1.088rem 0 0 6rem;
+}
+
+.Surface--ad {
+  width: 19.5rem;
+  height: 14.2rem;
+  margin: 1.288rem 0 0 2.1rem;
+}
+
+.Surface--sr {
+  width: 19.5rem;
+  height: 14.1rem;
+  margin: 1.388rem 0 0 2.6rem;
+}
+
+.Module--sequencer {
+  flex-direction: row;
+  align-items: flex-start;
+  width: 137.9rem;
+  height: 18.9rem;
+  margin-top: 1.4rem;
+  padding: 1.212rem 2.5rem 0 1.9rem;
+}
+
+.Seq-left {
+  display: flex;
+  flex-direction: column;
+  width: 18.1rem;
+}
+
+.Seq-labels {
+  display: grid;
+  grid-template-rows: 2.6rem 2.7rem 2.6rem;
+  row-gap: 0.8rem;
+  margin-top: 2.088rem;
+}
+
+.Seq-label {
+  align-self: center;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.Seq-tracks {
+  display: flex;
+  flex-direction: column;
+  margin-top: 3.327rem;
+}
+
+.Seq-numbers {
+  display: grid;
+  grid-template-columns: repeat(8, 8rem);
+  column-gap: 4.8rem;
+}
+
+.Seq-number {
+  font-family: var(--font-ui);
+  font-size: 1.6rem;
+  line-height: 1;
+  text-align: center;
+  color: var(--muted);
+}
+
+.Seq-steps {
+  display: grid;
+  grid-template-columns: repeat(8, 8rem);
+  grid-template-rows: 2.6rem 2.7rem 2.6rem;
+  column-gap: 4.8rem;
+  row-gap: 0.8rem;
+  margin-top: 0.761rem;
+}
+
+.Step {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border: var(--line) solid var(--accent);
+  border-radius: 0.5rem;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+
+.Step:hover {
+  background-color: rgba(246, 163, 6, 0.18);
+}
+
+.Step.active {
+  background-color: var(--accent);
+}
+
+.Step.playing {
+  box-shadow: inset 0 0 0 0.2rem #ffffff;
+}
+
+.Step:focus-visible {
+  outline: var(--line) solid var(--text);
+  outline-offset: 0.3rem;
+}
+
+.Step::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 4.8rem;
+  height: 0.2rem;
+  margin-top: -0.1rem;
+  background-color: var(--accent);
+}
+
+.Step:nth-child(8n)::after {
+  display: none;
+}
+
+.Bpm {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 14.8rem;
+  height: 10.1rem;
+  margin: 5.088rem 0 0 3rem;
+  border-radius: 1.2rem;
+  box-shadow: inset 0 0 0 var(--line) var(--accent);
+  cursor: ns-resize;
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.12s ease;
+}
+
+.Bpm:hover {
+  background-color: rgba(246, 163, 6, 0.07);
+}
+
+.Bpm:focus-visible {
+  outline: var(--line) solid var(--text);
+  outline-offset: 0.4rem;
+}
+
+.Bpm-label {
+  margin-top: 1.276rem;
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-align: center;
+  color: var(--accent);
+}
+
+.Bpm-value {
+  margin-top: 0.715rem;
+  font-family: var(--font-display);
+  font-size: 4.6rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px), (max-height: 520px) {
+  .stage {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    padding: 1.2rem 1.2rem calc(2rem + env(safe-area-inset-bottom));
+  }
+
+  .Header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.2rem;
+    height: auto;
+    padding: 1.2rem;
+  }
+
+  .Header-logo {
+    width: 100%;
+    height: 6.5rem;
+    margin: 0;
+    background-position: left center;
+  }
+
+  .Header-divider {
+    display: none;
+  }
+
+  .Volume {
+    width: 100%;
+    margin: 0;
+  }
+
+  .Button--play {
+    width: 100%;
+    height: 4.8rem;
+    margin: 0;
+    font-size: 3rem;
+  }
+
+  .Switches {
+    flex-direction: row;
+    width: 100%;
+    gap: 0.8rem;
+    margin: 0;
+  }
+
+  .Switches .Button {
+    flex: 1;
+    height: 3.6rem;
+    font-size: 2rem;
+  }
+
+  .Modules {
+    flex-direction: column;
+    gap: 1.2rem;
+    width: 100%;
+    margin-top: 1.2rem;
+  }
+
+  .Module--core,
+  .Module--pulse,
+  .Module--flux {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 1.4rem;
+  }
+
+  .Module-title {
+    font-size: 3rem;
+  }
+
+  .Module-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.8rem;
+  }
+
+  .Module-head .ToggleButtonSet {
+    justify-content: flex-start;
+    gap: 0.6rem;
+    margin-top: 0;
+  }
+
+  .Core-body {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 1.2rem;
+  }
+
+  .Core-body .Knob {
+    margin-left: 0;
+  }
+
+  .Panic {
+    width: 100%;
+    height: 4.6rem;
+    margin: 0;
+    font-size: 3.6rem;
+  }
+
+  .Pulse-knobs,
+  .Flux-knobs {
+    width: 100%;
+    margin: 1.2rem 0 0;
+  }
+
+  .Knob-label {
+    font-size: 1.4rem;
+  }
+
+  .Module--envelope {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+    width: 100%;
+    height: auto;
+    margin-top: 1.2rem;
+    padding: 1.4rem;
+  }
+
+  .Envelope-left {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .Envelope-head {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  .Envelope-head .Module-title {
+    flex-basis: 100%;
+  }
+
+  .Envelope-head .ToggleButtonSet .ToggleButton {
+    height: 2.6rem;
+    font-size: 2rem;
+  }
+
+  .Envelope-keySelect {
+    height: 2.6rem;
+    font-size: 2rem;
+  }
+
+  .Envelope-knobs {
+    width: 100%;
+    margin: 1.2rem 0 0;
+  }
+
+  .Graph {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 12rem;
+    margin: 0;
+  }
+
+  .Surface--ad,
+  .Surface--sr {
+    width: 100%;
+    height: 12rem;
+    margin: 0;
+  }
+
+  .Module--sequencer {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'title title'
+      'labels tracks'
+      'bpm bpm';
+    column-gap: 0.8rem;
+    row-gap: 0.8rem;
+    width: 100%;
+    height: auto;
+    margin-top: 1.2rem;
+    padding: 1.4rem;
+  }
+
+  .Seq-left {
+    display: contents;
+  }
+
+  .Seq-left .Module-title {
+    grid-area: title;
+  }
+
+  .Seq-labels {
+    grid-area: labels;
+    grid-template-rows: 3rem 3rem 3rem;
+    row-gap: 0.6rem;
+    margin-top: 2rem;
+  }
+
+  .Seq-label {
+    font-size: 2.2rem;
+  }
+
+  .Seq-tracks {
+    grid-area: tracks;
+    min-width: 0;
+    margin-top: 0;
+  }
+
+  .Seq-numbers {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: 0.4rem;
+  }
+
+  .Seq-number {
+    font-size: 1.4rem;
+  }
+
+  .Seq-steps {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-rows: 3rem 3rem 3rem;
+    column-gap: 0.4rem;
+    row-gap: 0.6rem;
+    margin-top: 0.6rem;
+  }
+
+  .Step {
+    border-radius: 0.4rem;
+  }
+
+  .Step::after {
+    display: none;
+  }
+
+  .Bpm {
+    grid-area: bpm;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 1.2rem;
+    width: 100%;
+    height: 5.4rem;
+    margin: 0;
+    border-radius: 1rem;
+  }
+
+  .Bpm-label {
+    margin: 0;
+    font-size: 2.2rem;
+  }
+
+  .Bpm-value {
+    margin: 0;
+    font-size: 3.6rem;
+  }
+
+  .Load {
+    gap: 0.6rem;
+    width: 100%;
+    height: 2.2rem;
+    margin-top: 1rem;
+  }
+
+  .Load-caption {
+    font-size: 1.3rem;
+    letter-spacing: 0.08em;
+  }
+
+  .Load-track {
+    gap: 0.1rem;
+    height: 1.1rem;
+  }
+
+  .Load-value {
+    min-width: 3.8rem;
+    font-size: 1.3rem;
+  }
+
+  .Load-warning {
+    font-size: 1.2rem;
+    letter-spacing: 0.06em;
+  }
+}

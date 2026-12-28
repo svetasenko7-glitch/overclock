@@ -1,0 +1,72 @@
+.Button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: var(--line) solid var(--accent);
+  border-radius: 1rem;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.Button:hover {
+  background-color: rgba(246, 163, 6, 0.14);
+  color: var(--text);
+}
+
+.Button:active {
+  background-color: rgba(246, 163, 6, 0.26);
+}
+
+.Button:focus-visible {
+  outline: var(--line) solid var(--text);
+  outline-offset: 0.4rem;
+}
+
+.Button--primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.Button--primary:hover {
+  background-color: #ffb62a;
+  color: var(--bg);
+}
+
+.Button--primary:active {
+  background-color: #e59600;
+}
+
+.Button--play {
+  font-family: var(--font-key);
+  font-weight: 700;
+  font-size: 3.2rem;
+  letter-spacing: 0.03em;
+}
+
+.Button--panic {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 4.6rem;
+  letter-spacing: 0.03em;
+  border-radius: 0.8rem;
+}
+
+.Button--small {
+  font-size: 2.3rem;
+  border-radius: 0.6rem;
+}

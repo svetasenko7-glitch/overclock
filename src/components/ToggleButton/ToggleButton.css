@@ -1,0 +1,40 @@
+.ToggleButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 0.8rem;
+  border: var(--line) solid var(--accent);
+  border-radius: 0.6rem;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.ToggleButton:hover:not(.active) {
+  background-color: rgba(246, 163, 6, 0.16);
+  color: var(--text);
+}
+
+.ToggleButton.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  cursor: default;
+}
+
+.ToggleButton:focus-visible {
+  outline: var(--line) solid var(--text);
+  outline-offset: 0.4rem;
+}

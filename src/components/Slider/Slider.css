@@ -1,0 +1,51 @@
+.Slider {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.Slider-label {
+  font-family: var(--font-ui);
+  font-size: 1.65rem;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.Slider-track {
+  position: relative;
+  height: 3.7rem;
+  margin-top: 1.51rem;
+  border: var(--line) solid var(--accent);
+  border-radius: 0.8rem;
+  overflow: hidden;
+}
+
+.Slider-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background-color: var(--accent);
+  transition: width 0.08s linear;
+}
+
+.Slider-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.Slider-input:focus-visible {
+  outline: none;
+}
+
+.Slider:focus-within .Slider-track {
+  box-shadow: 0 0 0 0.2rem rgba(246, 163, 6, 0.45);
+}
