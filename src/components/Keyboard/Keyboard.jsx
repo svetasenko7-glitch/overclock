@@ -4,17 +4,18 @@ const WHITE_LETTERS = ['A', 'W', 'S', 'E', 'D', 'F', 'T', 'G', 'Y', 'H', 'U', 'J
 const WHITE_NOTES = ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5', 'D5', 'E5', 'F5', 'G5', 'A5', 'B5', 'C6', 'D6', 'E6']
 
 const BLACK_KEYS = [
-  { boundary: 1, note: 'C#4' },
-  { boundary: 2, note: 'D#4' },
-  { boundary: 4, note: 'F#4' },
-  { boundary: 5, note: 'G#4' },
-  { boundary: 6, note: 'A#4' },
-  { boundary: 8, note: 'C#5' },
-  { boundary: 10, note: 'F5' },
-  { boundary: 11, note: 'F#5' },
-  { boundary: 13, note: 'A#5' },
-  { boundary: 14, note: 'C6' },
-  { boundary: 16, note: 'D#6' }
+  { boundary: 1, note: 'C#4', code: 'Digit1' },
+  { boundary: 2, note: 'D#4', code: 'Digit2' },
+  { boundary: 4, note: 'F#4', code: 'Digit3' },
+  { boundary: 5, note: 'G#4', code: 'Digit4' },
+  { boundary: 6, note: 'A#4', code: 'Digit5' },
+  { boundary: 8, note: 'C#5', code: 'Digit6' },
+  { boundary: 9, note: 'D#5', code: 'Digit7' },
+  { boundary: 11, note: 'F#5', code: 'Digit8' },
+  { boundary: 12, note: 'G#5', code: 'Digit9' },
+  { boundary: 13, note: 'A#5', code: 'Digit0' },
+  { boundary: 15, note: 'C#6', code: 'Minus' },
+  { boundary: 16, note: 'D#6', code: 'Equal' }
 ]
 
 const KEYBOARD_WIDTH = 1376
@@ -36,6 +37,7 @@ export default class Keyboard extends PureComponent {
   constructor(props) {
     super(props)
     this.state = { pressed: [] }
+    this.heldNotes = {}
   }
 
   componentDidMount() {
@@ -62,23 +64,39 @@ export default class Keyboard extends PureComponent {
   }
 
   releaseAll = () => {
+    this.heldNotes = {}
     if (this.state.pressed.length) this.setState({ pressed: [] })
   }
 
   handleKeyDown = (event) => {
     if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return
 
-    const index = WHITE_LETTERS.findIndex((letter) => event.code === `Key${letter}`)
-    if (index === -1) return
+    let note = null
+    const blackKey = BLACK_KEYS.find((key) => key.code === event.code)
+
+    if (blackKey) {
+      note = blackKey.note
+    } else if (event.code.startsWith('Key')) {
+      const index = WHITE_LETTERS.indexOf(event.code.slice(3))
+      if (index === -1) return
+      note = WHITE_NOTES[index]
+    } else {
+      return
+    }
+
+    if (this.heldNotes[event.code]) return
 
     event.preventDefault()
-    this.press(WHITE_NOTES[index])
+    this.heldNotes[event.code] = note
+    this.press(note)
   }
 
   handleKeyUp = (event) => {
-    const index = WHITE_LETTERS.findIndex((letter) => event.code === `Key${letter}`)
-    if (index === -1) return
-    this.release(WHITE_NOTES[index])
+    const note = this.heldNotes[event.code]
+    if (!note) return
+
+    delete this.heldNotes[event.code]
+    this.release(note)
   }
 
   renderKey = (note, letter, isBlack, style) => {
